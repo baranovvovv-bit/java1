@@ -2,7 +2,6 @@ import java.util.Calendar;
 
 public class Main {
     public static void main(String[] args) {
-        // Тестовые данные
         Car[] cars = {
             new Car(1, "Toyota", "Camry", 2015, "Black", 25000, "AB123CD"),
             new Car(2, "Honda", "Civic", 2019, "White", 22000, "EF456GH"),
@@ -10,14 +9,12 @@ public class Main {
             new Car(4, "Toyota", "RAV4", 2018, "Blue", 28000, "MN012OP")
         };
         
-        // Тестирование метода getCarByBrend
         Car[] toyotaCars = getCarByBrend(cars, "Toyota");
         System.out.println("Машины марки Toyota:");
         for (Car car : toyotaCars) {
             System.out.println(car.getBrand() + " " + car.getModel() + " " + car.getYear());
         }
         
-        // Тестирование метода getCarByBrendAndYearOperational
         Car[] oldToyotaCars = getCarByBrendAndYearOperational(cars, "Toyota", 5);
         System.out.println("\nМашины Toyota старше 5 лет:");
         for (Car car : oldToyotaCars) {
@@ -49,14 +46,12 @@ public class Main {
         int currentYear = getCurrentYear();
         int count = 0;
         
-        // Подсчет подходящих машин
         for (Car car : cars) {
             if (car.getBrand().equalsIgnoreCase(brend) && (currentYear - car.getYear()) > years) {
                 count++;
             }
         }
         
-        // Создание и заполнение результирующего массива
         Car[] result = new Car[count];
         int index = 0;
         for (Car car : cars) {
